@@ -6,3 +6,17 @@ resources:
 
 patches:
 - path: ollama-statefulset-gpu.yaml
+- patch: |-
+    apiVersion: apps/v1
+    kind: StatefulSet
+    metadata:
+      name: ollama
+      namespace: open-webui
+    spec:
+      template:
+        spec:
+          securityContext:
+            runAsNonRoot: true
+  target:
+    kind: StatefulSet
+    name: ollama
